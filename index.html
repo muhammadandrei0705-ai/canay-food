@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canay Food</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f6fb;
+      color: #1a2f4a;
+      margin: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 15px 30px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #cfe0f0;
+    }
+    .brand {
+      font-weight: bold;
+      font-size: 18px;
+      color: #1565c0;
+    }
+    .filter button {
+      background: none;
+      border: 1px solid #a9c8e8;
+      color: #1f4e79;
+      padding: 8px 14px;
+      margin-left: 6px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .filter button:hover,
+    .filter button.aktif {
+      background-color: #1565c0;
+      border-color: #1565c0;
+      color: #ffffff;
+    }
+
+    .hero {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 50px 30px;
+      text-align: center;
+      background-color: #ffffff;
+      border: 1px solid #cfe0f0;
+      border-radius: 16px;
+      animation: muncul 0.8s ease both;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 48px;
+      font-weight: 900;
+      color: #1a2f4a;
+      line-height: 1.1;
+    }
+    .hero h1 span { color: #1565c0; }
+    .hero p {
+      color: #5a7090;
+      font-size: 18px;
+      margin: 18px auto 0;
+      max-width: 520px;
+    }
+    .hero-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 34px;
+      background-color: #1565c0;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 16px rgba(21, 101, 192, 0.3);
+    }
+    .hero-btn:hover { background-color: #0d47a1; }
+
+    .menu-bg {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      margin: 0 auto;
+      max-width: 1200px;
+    }
+    .menu-bg video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .menu-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(240, 246, 251, 0.85);
+      z-index: 1;
+    }
+    .kasir {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 20px;
+      padding: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .kasir { grid-template-columns: 1fr; }
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .kartu {
+      background-color: #ffffff;
+      border: 1px solid #cfe0f0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(26, 47, 74, 0.08);
+      display: flex;
+      flex-direction: column;
+      animation: naik 0.6s ease both;
+    }
+    .foto {
+      width: 100%;
+      height: 150px;
+      background-color: #e3eef9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7f98b3;
+      font-size: 13px;
+    }
+    .foto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .isi {
+      padding: 14px;
+      flex: 1;
+    }
+    .kategori-kecil {
+      font-size: 11px;
+      color: #1565c0;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .isi h3 {
+      margin: 6px 0 6px;
+      font-size: 17px;
+      color: #1a2f4a;
+    }
+    .harga {
+      display: block;
+      font-size: 18px;
+      font-weight: bold;
+      color: #1a2f4a;
+      margin-bottom: 8px;
+    }
+    .pilih-varian {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #a9c8e8;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+    .pilih-varian + .pilih-varian {
+      margin-top: 8px;
+    }
+    .btn-tambah {
+      margin: 0 14px 14px;
+      padding: 10px;
+      background-color: #1565c0;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-tambah:hover { background-color: #0d47a1; }
+
+    .panel {
+      background-color: #ffffff;
+      border: 1px solid #cfe0f0;
+      border-radius: 12px;
+      padding: 18px;
+      position: sticky;
+      top: 20px;
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: #1a2f4a;
+    }
+    .kosong {
+      color: #7f98b3;
+      font-size: 14px;
+    }
+    .item-cart {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e3eef9;
+      font-size: 14px;
+    }
+    .item-cart small { color: #5a7090; }
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty button {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #a9c8e8;
+      background: #ffffff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .panel input {
+      width: 100%;
+      margin-top: 14px;
+      padding: 10px;
+      border: 1px solid #a9c8e8;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .panel select {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #a9c8e8;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .total {
+      margin-top: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+    }
+    .btn-utama {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      background-color: #1565c0;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .btn-utama:hover { background-color: #0d47a1; }
+    .btn-sekunder {
+      padding: 10px 14px;
+      background: #ffffff;
+      color: #1565c0;
+      border: 1px solid #1565c0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    .modal.buka { display: flex; }
+    .modal-box {
+      background-color: #ffffff;
+      width: 320px;
+      max-width: 92%;
+      padding: 22px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .modal-box h3 {
+      margin: 0 0 10px;
+      color: #1a2f4a;
+    }
+    .modal-box img {
+      width: 200px;
+      max-width: 100%;
+    }
+    .modal-box p {
+      color: #5a7090;
+      font-size: 14px;
+    }
+    .aksi-modal {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .aksi-modal button { flex: 1; }
+
+    section {
+      background-color: #ffffff;
+      margin: 30px auto;
+      padding: 20px;
+      max-width: 700px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+    section h2 {
+      margin-top: 0;
+      color: #1a2f4a;
+    }
+    .tombol-maps {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 18px;
+      background-color: #1565c0;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+    .tombol-maps:hover { background-color: #0d47a1; }
+
+    footer {
+      text-align: center;
+      color: #5a7090;
+      font-size: 14px;
+      padding: 40px 20px;
+      border-top: 1px solid #cfe0f0;
+      margin-top: 40px;
+    }
+
+    @keyframes naik {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes muncul {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      nav { flex-direction: column; }
+      .hero h1 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">CANAY FOOD</div>
+    <div class="filter">
+      <button class="aktif" data-kategori="semua">Semua</button>
+      <button data-kategori="minuman">Minuman</button>
+      <button data-kategori="makanan">Makanan Berat</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>CANAY <span>FOOD</span></h1>
+    <p>[harga murah, bersahabat]</p>
+    <a href="#menu" class="hero-btn">LIHAT MENU</a>
+  </div>
+
+  <div class="menu-bg" id="menu">
+    <video autoplay muted loop playsinline>
+      <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div class="kasir">
+      <div class="grid" id="grid"></div>
+
+      <aside class="panel">
+        <h2>Keranjang</h2>
+        <div id="daftar-keranjang"></div>
+        <input id="customer" type="text" placeholder="Nama customer">
+        <select id="pembayaran">
+          <option>Tunai</option>
+          <option>QRIS</option>
+        </select>
+        <div class="total">
+          <span>Total</span>
+          <span id="total">0</span>
+        </div>
+        <button class="btn-utama" onclick="checkout()">CHECKOUT</button>
+      </aside>
+    </div>
+  </div>
+
+  <section>
+    <h2>Jam Buka</h2>
+    <p>[Isi jam buka, misalnya: Setiap hari 10.00 - 22.00 WIB]</p>
+  </section>
+
+  <section>
+    <h2>Lokasi</h2>
+    <p>Jl. Puspitek, Buaran, Kec. Pamulang, Kota Tangerang Selatan, Banten 15310</p>
+    <a href="https://maps.google.com/?q=Jl+Puspitek+Buaran+Pamulang+Tangerang+Selatan" target="_blank" class="tombol-maps">Buka di Google Maps</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Canay Food</p>
+  </footer>
+
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <h3>Scan QRIS</h3>
+      <img src="qris.png" alt="QRIS Canay Food" onerror="this.outerHTML='<p>QRIS belum dipasang (qris.png)</p>'">
+      <p>Total: <strong id="qris-total">0</strong></p>
+      <p>Masukkan nominal sesuai total.</p>
+      <div class="aksi-modal">
+        <button class="btn-sekunder" onclick="tutupQris()">Batal</button>
+        <button class="btn-utama" onclick="selesai()">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const daftarMenu = [
+      { nama: "Sandwich", kategori: "makanan", harga: 16000, varian: [], suhu: [], gambar: "menu/sandwich.png" },
+      { nama: "Seblak", kategori: "makanan", harga: 13500, varian: [], suhu: [], gambar: "menu/seblak.png" },
+      { nama: "Kwetiau", kategori: "makanan", harga: 16000, varian: [], suhu: [], gambar: "menu/kwetiau.png" },
+      { nama: "Ayam Geprek", kategori: "makanan", harga: 15500, varian: [], suhu: [], gambar: "menu/ayam-geprek.png" },
+      { nama: "Ayam Bakar", kategori: "makanan", harga: 18000, varian: [], suhu: [], gambar: "menu/ayam-bakar.png" },
+      { nama: "Mie Tek Tek", kategori: "makanan", harga: 13500, varian: [], suhu: [], gambar: "menu/mie-tek-tek.png" },
+      { nama: "Nasi Goreng", kategori: "makanan", harga: 14500, varian: [], suhu: [], gambar: "menu/nasi-goreng.png" },
+      { nama: "Ayam Katsu", kategori: "makanan", harga: 20000, varian: [], suhu: [], gambar: "menu/ayam-katsu.png" },
+      { nama: "Soto Daging", kategori: "makanan", harga: 16000, varian: [], suhu: [], gambar: "menu/soto-daging.png" },
+      { nama: "Cireng", kategori: "makanan", harga: 7000, varian: [], suhu: [], gambar: "menu/cireng.png" },
+      { nama: "Cilor", kategori: "makanan", harga: 6000, varian: [], suhu: [], gambar: "menu/cilor.png" },
+      { nama: "Otak Otak", kategori: "makanan", harga: 5500, varian: [], suhu: [], gambar: "menu/otak-otak.png" },
+      { nama: "Spaghetti", kategori: "makanan", harga: 18000, varian: [], suhu: [], gambar: "menu/spaghetti.png" },
+      { nama: "Hot Spicy Chicken", kategori: "makanan", harga: 17000, varian: [], suhu: [], gambar: "menu/hot-spicy-chicken.png" },
+      { nama: "Siomay", kategori: "makanan", harga: 11000, varian: [], suhu: [], gambar: "menu/siomay.png" },
+      { nama: "Ayam Kremes", kategori: "makanan", harga: 16000, varian: [], suhu: [], gambar: "menu/ayam-kremes.png" },
+      { nama: "Bakso Aci", kategori: "makanan", harga: 11000, varian: [], suhu: [], gambar: "menu/bakso-aci.png" },
+      { nama: "Dimsum", kategori: "makanan", harga: 12500, varian: [], suhu: [], gambar: "menu/dimsum.png" },
+      { nama: "Ayam Rica Rica", kategori: "makanan", harga: 17000, varian: [], suhu: [], gambar: "menu/ayam-rica-rica.png" },
+      { nama: "Roti Bakar", kategori: "makanan", harga: 11000, varian: [], suhu: [], gambar: "menu/roti-bakar.png" },
+      { nama: "Pecel Lele", kategori: "makanan", harga: 13500, varian: [], suhu: [], gambar: "menu/pecel-lele.png" },
+      { nama: "Ayam Penyet", kategori: "makanan", harga: 15500, varian: [], suhu: [], gambar: "menu/ayam-penyet.png" },
+      { nama: "Steak Ayam", kategori: "makanan", harga: 20000, varian: [], suhu: [], gambar: "menu/steak-ayam.png" },
+      { nama: "Chicken Teriyaki", kategori: "makanan", harga: 20000, varian: [], suhu: [], gambar: "menu/chicken-teriyaki.png" },
+      { nama: "Nescafe", kategori: "minuman", harga: 7000, varian: ["Original", "Classic", "Latte"], suhu: ["Hot", "Cool"], gambar: "menu/nescafe.png" },
+      { nama: "Kopi Kapal Api", kategori: "minuman", harga: 5000, varian: ["Special Mix", "Kopi Susu"], suhu: [], gambar: "menu/kopi-kapal-api.png" },
+      { nama: "Nutrisari", kategori: "minuman", harga: 4500, varian: ["Jeruk", "Lemon", "Markisa", "Mangga"], suhu: [], gambar: "menu/nutrisari.png" },
+      { nama: "Good Day", kategori: "minuman", harga: 5000, varian: ["Cappuccino", "Mocacinno", "Vanilla Latte"], suhu: ["Hot", "Cool"], gambar: "menu/good-day.png" }
+    ];
+
+    let keranjang = [];
+    let filterAktif = "semua";
+
+    function formatHarga(angka) {
+      return angka.toLocaleString("id-ID");
+    }
+
+    function tampilMenu() {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+
+      daftarMenu.forEach(function (m, i) {
+        if (filterAktif !== "semua" && m.kategori !== filterAktif) return;
+
+        let pilihan = "";
+        if (m.varian.length > 0) {
+          pilihan += '<select id="varian-' + i + '" class="pilih-varian">' +
+            m.varian.map(v => '<option>' + v + '</option>').join("") +
+            '</select>';
+        }
+        if (m.suhu.length > 0) {
+          pilihan += '<select id="suhu-' + i + '" class="pilih-varian">' +
+            m.suhu.map(s => '<option>' + s + '</option>').join("") +
+            '</select>';
+        }
+
+        const fotoHTML = m.gambar
+          ? '<img src="' + m.gambar + '" alt="' + m.nama + '" onerror="this.parentNode.textContent=\'Foto menu\'">'
+          : 'Foto menu';
+
+        grid.insertAdjacentHTML("beforeend",
+          '<div class="kartu">' +
+            '<div class="foto">' + fotoHTML + '</div>' +
+            '<div class="isi">' +
+              '<div class="kategori-kecil">' + (m.kategori === "minuman" ? "Minuman Sachet" : "Makanan Berat") + '</div>' +
+              '<h3>' + m.nama + '</h3>' +
+              '<span class="harga">' + formatHarga(m.harga) + '</span>' +
+              pilihan +
+            '</div>' +
+            '<button class="btn-tambah" onclick="tambah(' + i + ')">Tambah</button>' +
+          '</div>'
+        );
+      });
+    }
+
+    function tambah(i) {
+      const m = daftarMenu[i];
+      const selVarian = document.getElementById("varian-" + i);
+      const selSuhu = document.getElementById("suhu-" + i);
+
+      const bagian = [];
+      if (selVarian) bagian.push(selVarian.value);
+      if (selSuhu) bagian.push(selSuhu.value);
+      const detail = bagian.join(" - ");
+      const id = i + "|" + detail;
+
+      const ada = keranjang.find(k => k.id === id);
+      if (ada) {
+        ada.qty++;
+      } else {
+        keranjang.push({ id: id, nama: m.nama, varian: detail, harga: m.harga, qty: 1 });
+      }
+      tampilKeranjang();
+    }
+
+    function ubahQty(id, jumlah) {
+      const item = keranjang.find(k => k.id === id);
+      if (!item) return;
+      item.qty += jumlah;
+      if (item.qty <= 0) {
+        keranjang = keranjang.filter(k => k.id !== id);
+      }
+      tampilKeranjang();
+    }
+
+    function totalBayar() {
+      return keranjang.reduce((s, k) => s + k.harga * k.qty, 0);
+    }
+
+    function tampilKeranjang() {
+      const wadah = document.getElementById("daftar-keranjang");
+      if (keranjang.length === 0) {
+        wadah.innerHTML = '<p class="kosong">Keranjang masih kosong.</p>';
+      } else {
+        wadah.innerHTML = keranjang.map(k =>
+          '<div class="item-cart">' +
+            '<div><strong>' + k.nama + '</strong>' +
+              (k.varian ? '<br><small>' + k.varian + '</small>' : '') +
+              '<br><small>' + formatHarga(k.harga) + ' x ' + k.qty + '</small>' +
+            '</div>' +
+            '<div class="qty">' +
+              '<button onclick="ubahQty(\'' + k.id + '\', -1)">-</button>' +
+              '<span>' + k.qty + '</span>' +
+              '<button onclick="ubahQty(\'' + k.id + '\', 1)">+</button>' +
+            '</div>' +
+          '</div>'
+        ).join("");
+      }
+      document.getElementById("total").textContent = formatHarga(totalBayar());
+    }
+
+    function checkout() {
+      if (keranjang.length === 0) {
+        alert("Keranjang masih kosong.");
+        return;
+      }
+
+      const total = formatHarga(totalBayar());
+      const metode = document.getElementById("pembayaran").value;
+
+      if (metode === "QRIS") {
+        document.getElementById("qris-total").textContent = total;
+        document.getElementById("modal").classList.add("buka");
+      } else {
+        const customer = document.getElementById("customer").value;
+        alert((customer ? customer + ", " : "") + "total " + total + " (Tunai). Pesanan dicatat.");
+        selesai();
+      }
+    }
+
+    function tutupQris() {
+      document.getElementById("modal").classList.remove("buka");
+    }
+
+    function selesai() {
+      keranjang = [];
+      document.getElementById("customer").value = "";
+      document.getElementById("modal").classList.remove("buka");
+      tampilKeranjang();
+    }
+
+    document.querySelectorAll(".filter button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".filter button").forEach(b => b.classList.remove("aktif"));
+        btn.classList.add("aktif");
+        filterAktif = btn.dataset.kategori;
+        tampilMenu();
+      });
+    });
+
+    tampilMenu();
+    tampilKeranjang();
+  </script>
+</body>
+</html>
